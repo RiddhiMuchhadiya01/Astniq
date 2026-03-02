@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astniq Solution — Next-Gen IT Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08090a;
+    --bg2: #0f1012;
+    --bg3: #151618;
+    --border: rgba(255,255,255,0.07);
+    --border-light: rgba(255,255,255,0.12);
+    --text: #f0f0ee;
+    --muted: #6b6f74;
+    --muted2: #9a9fa6;
+    --accent: #e8ff47;
+    --accent2: #47b8ff;
+    --accent3: #ff6b47;
+    --card: #0d0e10;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8,9,10,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 22px;
+    letter-spacing: -0.5px;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted2); text-decoration: none;
+    font-size: 14px; font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent); color: #08090a;
+    padding: 10px 24px; border-radius: 6px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; letter-spacing: -0.2px;
+    transition: opacity 0.2s;
+  }
+
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* TICKER */
+  .ticker {
+    background: var(--accent);
+    color: #08090a;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 0;
+    overflow: hidden;
+    margin-top: 73px;
+  }
+
+  .ticker-inner {
+    display: flex; gap: 80px;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* HERO */
+  .hero {
+    padding: 120px 48px 100px;
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border-light);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 12px; color: var(--muted2);
+    margin-bottom: 28px;
+    letter-spacing: 0.5px; text-transform: uppercase;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(44px, 5.5vw, 72px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero p {
+    color: var(--muted2);
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 460px;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--accent); color: #08090a;
+    padding: 14px 32px; border-radius: 8px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(232,255,71,0.2);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 40px rgba(232,255,71,0.35);
+  }
+
+  .btn-secondary {
+    color: var(--muted2); font-size: 15px;
+    text-decoration: none; padding: 14px 0;
+    display: flex; align-items: center; gap: 8px;
+    transition: color 0.2s;
+  }
+
+  .btn-secondary:hover { color: var(--text); }
+
+  .hero-right {
+    position: relative;
+  }
+
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .stat-item {
+    padding: 20px;
+    background: var(--bg3);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px; font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat-label {
+    font-size: 12px; color: var(--muted);
+    margin-top: 4px; letter-spacing: 0.3px;
+  }
+
+  .hero-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  /* LOGOS */
+  .logos-section {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 48px;
+    overflow: hidden;
+  }
+
+  .logos-label {
+    text-align: center;
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .logos-row {
+    display: flex; gap: 60px;
+    animation: scroll 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .logo-item {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 18px;
+    color: var(--muted);
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+
+  .logo-item:hover { color: var(--text); }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION SHARED */
+  section { padding: 100px 48px; }
+
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: var(--accent);
+  }
+
+  h2.section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .section-sub {
+    color: var(--muted2);
+    font-size: 16px;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 36px 32px;
+    transition: background 0.25s;
+    cursor: default;
+    position: relative;
+  }
+
+  .service-card:hover {
+    background: var(--bg3);
+  }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--bg3);
+    border: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.3px;
+  }
+
+  .service-card p {
+    color: var(--muted); font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .service-tag {
+    position: absolute; top: 20px; right: 20px;
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 100px;
+    border: 1px solid var(--border-light);
+    color: var(--muted);
+  }
+
+  .service-tag.hot { border-color: var(--accent); color: var(--accent); }
+
+  /* CATEGORIES */
+  .categories-section { background: var(--bg2); }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .cat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .cat-card:hover {
+    border-color: var(--border-light);
+    transform: translateY(-3px);
+  }
+
+  .cat-card:hover .cat-num { color: var(--accent); }
+
+  .cat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px; font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--muted);
+    transition: color 0.2s;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .cat-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+
+  .cat-subs {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+
+  .cat-subs li {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  .cat-subs li::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 10px;
+  }
+
+  /* HOW WE WORK */
+  .process-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    position: relative;
+    margin-top: 60px;
+  }
+
+  .process-row::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-light), transparent);
+  }
+
+  .process-step {
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .step-circle {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border-light);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 16px;
+    color: var(--muted2);
+    margin: 0 auto 20px;
+    position: relative; z-index: 1;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .process-step:hover .step-circle {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .step-num {
+    font-size: 10px; color: var(--muted); margin-bottom: 8px;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  .process-step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .process-step p {
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+  }
+
+  /* TECHNOLOGIES */
+  .tech-section { background: var(--bg); }
+
+  .tech-tabs {
+    display: flex; gap: 4px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    width: fit-content;
+    margin-bottom: 40px;
+  }
+
+  .tech-tab {
+    padding: 8px 20px;
+    border-radius: 7px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+    border: none; background: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .tech-tab.active {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border-light);
+  }
+
+  .tech-grid {
+    display: flex; flex-wrap: wrap; gap: 10px;
+  }
+
+  .tech-pill {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 13px; color: var(--muted2);
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .tech-pill:hover {
+    border-color: var(--border-light);
+    color: var(--text);
+    transform: translateY(-1px);
+  }
+
+  /* INDUSTRIES */
+  .industries-section { background: var(--bg2); }
+
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .industry-card {
+    border-radius: 12px;
+    padding: 32px 24px;
+    position: relative; overflow: hidden;
+    cursor: default;
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .industry-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-light);
+  }
+
+  .industry-emoji {
+    font-size: 32px; margin-bottom: 16px;
+  }
+
+  .industry-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .industry-card p {
+    font-size: 13px; color: var(--muted); line-height: 1.6;
+  }
+
+  .industry-accent {
+    position: absolute; top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    opacity: 0.06;
+  }
+
+  /* WHY CHOOSE */
+  .why-section { background: var(--bg); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .why-left h2 { margin-bottom: 16px; }
+
+  .why-reasons {
+    display: flex; flex-direction: column; gap: 0;
+    margin-top: 40px;
+  }
+
+  .why-item {
+    padding: 24px 0;
+    border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 40px 1fr;
+    gap: 16px;
+    transition: background 0.2s;
+  }
+
+  .why-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    padding-top: 2px;
+  }
+
+  .why-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .why-item p {
+    font-size: 13px; color: var(--muted); line-height: 1.65;
+  }
+
+  .why-right {
+    position: sticky; top: 100px;
+  }
+
+  .why-big-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    position: relative; overflow: hidden;
+  }
+
+  .why-big-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 100px;
+    background: linear-gradient(0deg, rgba(232,255,71,0.04), transparent);
+  }
+
+  .big-metric {
+    margin-bottom: 32px;
+  }
+
+  .big-metric-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 64px; font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .big-metric-num span { color: var(--accent); }
+
+  .big-metric-label {
+    font-size: 14px; color: var(--muted);
+  }
+
+  .mini-metrics {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .mini-metric {
+    background: var(--bg3);
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+
+  .mini-metric-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 800;
+    letter-spacing: -1px;
+  }
+
+  .mini-metric-label {
+    font-size: 12px; color: var(--muted); margin-top: 4px;
+  }
+
+  /* FAQ */
+  .faq-section { background: var(--bg2); }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .faq-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .faq-item:hover { border-color: var(--border-light); }
+
+  .faq-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  }
+
+  .faq-item p {
+    font-size: 13px; color: var(--muted); line-height: 1.65;
+  }
+
+  .faq-plus {
+    font-size: 20px; color: var(--accent);
+    line-height: 1; flex-shrink: 0;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: var(--bg);
+    padding: 100px 48px;
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .cta-section h2 span { color: var(--accent); }
+
+  .cta-section p {
+    color: var(--muted2); font-size: 17px;
+    margin-bottom: 40px; line-height: 1.6;
+  }
+
+  .cta-btns {
+    display: flex; gap: 16px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 60px 48px 40px;
+  }
+
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.7; margin-top: 12px;
+    max-width: 260px;
+  }
+
+  .footer-col h5 {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--muted2);
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-col a {
+    font-size: 13px; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--text); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex; justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 12px; color: var(--muted);
+  }
+
+  .footer-socials {
+    display: flex; gap: 20px;
+  }
+
+  .footer-socials a {
+    font-size: 12px; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  .footer-socials a:hover { color: var(--text); }
+
+  /* CONTACT STRIP */
+  .contact-strip {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    margin: 60px auto;
+    max-width: 1104px;
+  }
+
+  .contact-strip h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px; font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+
+  .contact-strip p {
+    font-size: 14px; color: var(--muted);
+  }
+
+  .contact-items {
+    display: flex; gap: 32px;
+    flex-shrink: 0;
+  }
+
+  .contact-item {
+    text-align: right;
+  }
+
+  .contact-item a, .contact-item span {
+    display: block;
+    font-size: 14px; color: var(--muted2);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-item a:hover { color: var(--accent); }
+
+  .contact-item-label {
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 80px 24px 60px; gap: 40px; }
+    section { padding: 60px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .categories-grid { grid-template-columns: 1fr 1fr; }
+    .process-row { grid-template-columns: 1fr; }
+    .process-row::before { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .industries-grid { grid-template-columns: 1fr 1fr; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .contact-strip { grid-template-columns: 1fr; }
+    .contact-items { flex-direction: column; gap: 16px; }
+    .contact-item { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Astniq<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#technologies">Technologies</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:info@astniq.com" class="nav-cta">Get in Touch →</a>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker">
+    <span>Artificial Intelligence &nbsp;&nbsp;✦&nbsp;&nbsp; Machine Learning &nbsp;&nbsp;✦&nbsp;&nbsp; Web Development &nbsp;&nbsp;✦&nbsp;&nbsp; Data Science &nbsp;&nbsp;✦&nbsp;&nbsp; Cloud Computing &nbsp;&nbsp;✦&nbsp;&nbsp; Blockchain &nbsp;&nbsp;✦&nbsp;&nbsp; UI/UX Design &nbsp;&nbsp;✦&nbsp;&nbsp; IoT Development &nbsp;&nbsp;✦&nbsp;&nbsp; Cyber Security &nbsp;&nbsp;✦&nbsp;&nbsp; DevOps &nbsp;&nbsp;✦&nbsp;&nbsp; AR/VR &nbsp;&nbsp;✦&nbsp;&nbsp; Generative AI &nbsp;&nbsp;✦&nbsp;&nbsp;</span>
+    <span>Artificial Intelligence &nbsp;&nbsp;✦&nbsp;&nbsp; Machine Learning &nbsp;&nbsp;✦&nbsp;&nbsp; Web Development &nbsp;&nbsp;✦&nbsp;&nbsp; Data Science &nbsp;&nbsp;✦&nbsp;&nbsp; Cloud Computing &nbsp;&nbsp;✦&nbsp;&nbsp; Blockchain &nbsp;&nbsp;✦&nbsp;&nbsp; UI/UX Design &nbsp;&nbsp;✦&nbsp;&nbsp; IoT Development &nbsp;&nbsp;✦&nbsp;&nbsp; Cyber Security &nbsp;&nbsp;✦&nbsp;&nbsp; DevOps &nbsp;&nbsp;✦&nbsp;&nbsp; AR/VR &nbsp;&nbsp;✦&nbsp;&nbsp; Generative AI &nbsp;&nbsp;✦&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section style="padding-top:0; padding-bottom:0;">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Ahmedabad, India · 3+ Years Experience
+      </div>
+      <h1>Transform<br>your business<br>with <em>next-gen</em><br>IT solutions</h1>
+      <p>Astniq Solution delivers end-to-end technology services — from AI and data engineering to cloud, development, and outsourcing — that accelerate your digital transformation.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Start a Project</a>
+        <a href="#services" class="btn-secondary">Explore Services <span>→</span></a>
+      </div>
+    </div>
+
+    <div class="hero-right fade-up">
+      <div class="hero-card">
+        <div class="hero-card-title">Company Overview</div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">3<span>+</span></div>
+            <div class="stat-label">Years in operation</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">50<span>+</span></div>
+            <div class="stat-label">Services offered</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">80<span>+</span></div>
+            <div class="stat-label">Technologies</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">9<span>+</span></div>
+            <div class="stat-label">Industry verticals</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS / TECH MARQUEE -->
+<div class="logos-section">
+  <div class="logos-label">Technologies We Master</div>
+  <div class="logos-row" id="logos-scroll">
+    <span class="logo-item">React</span>
+    <span class="logo-item">Node.js</span>
+    <span class="logo-item">Python</span>
+    <span class="logo-item">TensorFlow</span>
+    <span class="logo-item">AWS</span>
+    <span class="logo-item">Flutter</span>
+    <span class="logo-item">Laravel</span>
+    <span class="logo-item">MongoDB</span>
+    <span class="logo-item">Kubernetes</span>
+    <span class="logo-item">Next.js</span>
+    <span class="logo-item">Solidity</span>
+    <span class="logo-item">Angular</span>
+    <span class="logo-item">PostgreSQL</span>
+    <span class="logo-item">Golang</span>
+    <!-- duplicate for loop -->
+    <span class="logo-item">React</span>
+    <span class="logo-item">Node.js</span>
+    <span class="logo-item">Python</span>
+    <span class="logo-item">TensorFlow</span>
+    <span class="logo-item">AWS</span>
+    <span class="logo-item">Flutter</span>
+    <span class="logo-item">Laravel</span>
+    <span class="logo-item">MongoDB</span>
+    <span class="logo-item">Kubernetes</span>
+    <span class="logo-item">Next.js</span>
+    <span class="logo-item">Solidity</span>
+    <span class="logo-item">Angular</span>
+    <span class="logo-item">PostgreSQL</span>
+    <span class="logo-item">Golang</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Everything your business<br>needs to scale.</h2>
+    <p class="section-sub">From early-stage AI consulting to enterprise-grade infrastructure, we deliver solutions that drive measurable growth.</p>
+
+    <div class="services-grid fade-up">
+      <div class="service-card">
+        <div class="service-tag hot">Popular</div>
+        <div class="service-icon">🤖</div>
+        <h3>Artificial Intelligence</h3>
+        <p>Machine Learning, NLP, Generative AI, Computer Vision, MLOps, and Robotic Process Automation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-tag">Enterprise</div>
+        <div class="service-icon">📊</div>
+        <h3>Data & Analytics</h3>
+        <p>Data Science, Engineering, Migration, Big Data, Business Intelligence, and Database Management.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-tag hot">Popular</div>
+        <div class="service-icon">💻</div>
+        <h3>Development</h3>
+        <p>Web, App, IoT, CMS, Game, SaaS, AR/VR, Cloud, and Market Development Services.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>UI/UX Design</h3>
+        <p>Responsive Web Design, Mobile App Design, Wireframing, and Information Architecture.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔗</div>
+        <h3>Blockchain & Web3</h3>
+        <p>Smart Contracts, NFT Marketplaces, DApp Development, Crypto Wallets, and 12+ chain support.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📞</div>
+        <h3>BPO & Outsourcing</h3>
+        <p>Call Center, HR Services, Customer Experience, Inbound/Outbound, and Back Office solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="categories-section">
+  <div class="section-inner">
+    <div class="section-label">Service Categories</div>
+    <h2 class="section-title">10 categories.<br>100+ subcategories.</h2>
+    <p class="section-sub">Organized by practice area so you can quickly find the exact expertise your project needs.</p>
+
+    <div class="categories-grid">
+
+      <div class="cat-card fade-up">
+        <div class="cat-num">01</div>
+        <h3>Artificial Intelligence</h3>
+        <ul class="cat-subs">
+          <li>AI / NLP</li>
+          <li>Generative AI</li>
+          <li>Machine Learning</li>
+          <li>Computer Vision</li>
+          <li>Robotic Automation</li>
+          <li>MLOps / DevOps</li>
+        </ul>
+      </div>
+
+      <div class="cat-card fade-up">
+        <div class="cat-num">02</div>
+        <h3>Data Services</h3>
+        <ul class="cat-subs">
+          <li>Data Analytics</li>
+          <li>Data Science</li>
+          <li>Data Engineering</li>
+          <li>Big Data</li>
+          <li>Data Migration</li>
+          <li>Database Management</li>
+        </ul>
+      </div>
+
+      <div class="cat-card fade-up">
+        <div class="cat-num">03</div>
+        <h3>Development</h3>
+        <ul class="cat-subs">
+          <li>Web Development</li>
+          <li>App Development</li>
+          <li>IoT / AR/VR</li>
+          <li>CMS / SaaS</li>
+          <li>Game Development</li>
+          <li>Cloud Development</li>
+        </ul>
+      </div>
+
+      <div class="cat-card fade-up">
+        <div class="cat-num">04</div>
+        <h3>Consulting</h3>
+        <ul class="cat-subs">
+          <li>IT Consulting</li>
+          <li>Cloud Consulting</li>
+          <li>Startup Consulting</li>
+          <li>App Dev Consulting</li>
+          <li>Neuro-Inclusion</li>
+          <li>ERP / MVP</li>
+        </ul>
+      </div>
+
+      <div class="cat-card fade-up">
+        <div class="cat-num">05</div>
+        <h3>Inbound BPO</h3>
+        <ul class="cat-subs">
+          <li>Call Center</li>
+          <li>Live Chat</li>
+          <li>Help Desk</li>
+          <li>Email Support</li>
+          <li>Technical Support</li>
+          <li>Back Office</li>
+        </ul>
+      </div>
+
+      <div class="cat-card fade-up">
+        <div class="cat-num">06</div>
+        <h3>Outbound BPO</h3>
+        <ul class="cat-subs">
+          <li>Telemarketing</li>
+          <li>Lead Generation</li>
+          <li>Outbound Contact</li>
+          <li>IVR Services</li>
+          <li>Customer Surveys</li>
+          <li>Customer Validation</li>
+        </ul>
+      </div>
+
+      <div class="cat-card fade-up">
+        <div class="cat-num">07</div>
+        <h3>HR Services</h3>
+        <ul class="cat-subs">
+          <li>Recruitment Outsourcing</li>
+          <li>HR Outsourcing</li>
+          <li>Corporate Training</li>
+          <li>Outstaffing</li>
+          <li>Compensation & Benefits</li>
+          <li>Smart Recruitment</li>
+        </ul>
+      </div>
+
+      <div class="cat-card fade-up">
+        <div class="cat-num">08</div>
+        <h3>Experience Mgmt</h3>
+        <ul class="cat-subs">
+          <li>CX Audit</li>
+          <li>Technical Audit</li>
+          <li>KPI Review</li>
+          <li>Digital Marketing</li>
+          <li>Brand Narrative</li>
+          <li>Public Relations</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-label">Process</div>
+    <h2 class="section-title">How we work.</h2>
+    <p class="section-sub">A streamlined, battle-tested five-step process that delivers quality on time, every time.</p>
+
+    <div class="process-row fade-up">
+      <div class="process-step">
+        <div class="step-circle">01</div>
+        <div class="step-num">Step 01</div>
+        <h3>Discovery</h3>
+        <p>We explore all possibilities and define goals to chart the clearest path forward.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">02</div>
+        <div class="step-num">Step 02</div>
+        <h3>Design</h3>
+        <p>Architectural decisions, logic flows, and pro/con analysis of all approaches.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">03</div>
+        <div class="step-num">Step 03</div>
+        <h3>Development</h3>
+        <p>Parallel team sections, then combined into a cohesive, tested codebase.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">04</div>
+        <div class="step-num">Step 04</div>
+        <h3>Testing</h3>
+        <p>Rigorous QA across all modules to catch and fix every bug before delivery.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-circle">05</div>
+        <div class="step-num">Step 05</div>
+        <h3>Release</h3>
+        <p>Smooth deployment with post-launch support and ongoing optimization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGIES -->
+<section id="technologies" class="tech-section">
+  <div class="section-inner">
+    <div class="section-label">Technologies</div>
+    <h2 class="section-title">80+ technologies<br>under one roof.</h2>
+    <p class="section-sub">We work with the full spectrum of modern tech stacks so you never have to compromise.</p>
+
+    <div class="tech-tabs">
+      <button class="tech-tab active" onclick="showTech('frontend', this)">Frontend</button>
+      <button class="tech-tab" onclick="showTech('backend', this)">Backend</button>
+      <button class="tech-tab" onclick="showTech('mobile', this)">Mobile</button>
+      <button class="tech-tab" onclick="showTech('cloud', this)">Cloud & DevOps</button>
+      <button class="tech-tab" onclick="showTech('data', this)">Database</button>
+      <button class="tech-tab" onclick="showTech('blockchain', this)">Blockchain</button>
+    </div>
+
+    <div class="tech-grid fade-up" id="tech-display">
+      <!-- populated by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries" class="industries-section">
+  <div class="section-inner">
+    <div class="section-label">Industries</div>
+    <h2 class="section-title">Built for every industry.</h2>
+    <p class="section-sub">Over 3 years delivering bespoke software to clients across 7+ industry verticals worldwide.</p>
+
+    <div class="industries-grid fade-up">
+      <div class="industry-card">
+        <div style="background:#e8ff47;" class="industry-accent"></div>
+        <div class="industry-emoji">🎓</div>
+        <h3>Education</h3>
+        <p>E-Learning platforms, LMS, virtual classrooms, student info systems, and AI tutoring tools.</p>
+      </div>
+      <div class="industry-card">
+        <div style="background:#47b8ff;" class="industry-accent"></div>
+        <div class="industry-emoji">🎬</div>
+        <h3>Media & Entertainment</h3>
+        <p>Content creation pipelines, streaming infrastructure, and audience engagement platforms.</p>
+      </div>
+      <div class="industry-card">
+        <div style="background:#ff6b47;" class="industry-accent"></div>
+        <div class="industry-emoji">🏢</div>
+        <h3>Business</h3>
+        <p>ERP systems, process automation, BI dashboards, and operational software for growth.</p>
+      </div>
+      <div class="industry-card">
+        <div style="background:#e8ff47;" class="industry-accent"></div>
+        <div class="industry-emoji">🛒</div>
+        <h3>E-Commerce</h3>
+        <p>Scalable storefronts, headless commerce, Amazon/Walmart automation, and payment solutions.</p>
+      </div>
+      <div class="industry-card">
+        <div style="background:#47b8ff;" class="industry-accent"></div>
+        <div class="industry-emoji">⚙️</div>
+        <h3>Technology</h3>
+        <p>SaaS products, API infrastructure, DevOps pipelines, and cloud-native architectures.</p>
+      </div>
+      <div class="industry-card">
+        <div style="background:#ff6b47;" class="industry-accent"></div>
+        <div class="industry-emoji">💰</div>
+        <h3>Finance</h3>
+        <p>Trading apps, fintech platforms, crypto wallets, and secure financial data systems.</p>
+      </div>
+      <div class="industry-card">
+        <div style="background:#e8ff47;" class="industry-accent"></div>
+        <div class="industry-emoji">🏥</div>
+        <h3>Healthcare</h3>
+        <p>Patient management systems, telemedicine platforms, and HIPAA-compliant solutions.</p>
+      </div>
+      <div class="industry-card">
+        <div style="background:#47b8ff;" class="industry-accent"></div>
+        <div class="industry-emoji">🌐</div>
+        <h3>Startup / Scaleup</h3>
+        <p>MVP development, technical co-founding, product engineering, and growth strategy consulting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="about" class="why-section">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div class="why-left">
+        <div class="section-label">Why Astniq</div>
+        <h2 class="section-title">Your tech partner,<br>not just a vendor.</h2>
+        <p class="section-sub">We don't just deliver code — we become invested in your outcomes. Here's what sets us apart.</p>
+
+        <div class="why-reasons">
+          <div class="why-item">
+            <div class="why-num">01</div>
+            <div>
+              <h4>Unparalleled Expertise</h4>
+              <p>Seasoned professionals with a proven track record across web, mobile, AI, cloud, and blockchain domains.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">02</div>
+            <div>
+              <h4>Agile & Collaborative</h4>
+              <p>We work closely from concept to launch — adaptable to changing requirements with transparent communication.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">03</div>
+            <div>
+              <h4>Innovation-Driven</h4>
+              <p>Constant pursuit of the latest technologies ensures your solutions stay ahead of the digital curve.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">04</div>
+            <div>
+              <h4>Cost-Effective at Scale</h4>
+              <p>Flexible pricing models and scalable architectures ensure maximum ROI at every stage of growth.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-num">05</div>
+            <div>
+              <h4>Track Record of Excellence</h4>
+              <p>Clients across the globe trust Astniq to power their most critical digital initiatives.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-right fade-up">
+        <div class="why-big-card">
+          <div class="big-metric">
+            <div class="big-metric-num">3<span>yr+</span></div>
+            <div class="big-metric-label">Delivering next-gen IT globally</div>
+          </div>
+          <div class="mini-metrics">
+            <div class="mini-metric">
+              <div class="mini-metric-num">50+</div>
+              <div class="mini-metric-label">Service offerings</div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-metric-num">80+</div>
+              <div class="mini-metric-label">Technologies</div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-metric-num">100%</div>
+              <div class="mini-metric-label">Client commitment</div>
+            </div>
+            <div class="mini-metric">
+              <div class="mini-metric-num">9+</div>
+              <div class="mini-metric-label">Industry verticals</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+  <div class="section-inner">
+    <div class="section-label">FAQ</div>
+    <h2 class="section-title">Frequently asked questions.</h2>
+
+    <div class="faq-grid fade-up">
+      <div class="faq-item">
+        <h4>How can I get in touch with Astniq Solution? <span class="faq-plus">+</span></h4>
+        <p>Reach us via email at info@astniq.com, call us at +91 99789 71636, or visit our office in Ahmedabad, Gujarat. We respond within 24 hours.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What industries does Astniq serve? <span class="faq-plus">+</span></h4>
+        <p>We serve Education, E-Commerce, Finance, Healthcare, Media, Business, Technology, and Startup sectors with tailored solutions.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Do you offer consulting for early-stage startups? <span class="faq-plus">+</span></h4>
+        <p>Yes — our Startup Consulting service includes MVP development, technical roadmaps, and ongoing advisory. We've run our own startups for 10+ years.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can you handle complete project takeovers? <span class="faq-plus">+</span></h4>
+        <p>Absolutely. Our Project Takeover service is designed to audit, rescue, and complete projects that have stalled or need a new technical team.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What's the typical project timeline? <span class="faq-plus">+</span></h4>
+        <p>Simple MVPs take 4–8 weeks. Enterprise projects range from 3–6 months. We follow agile sprints with weekly deliverable reviews.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Are your educational resources free? <span class="faq-plus">+</span></h4>
+        <p>Yes. Explore our blog and newsletter for the latest tech guides, industry insights, and emerging technology news — completely free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="cta-inner">
+    <div class="section-label" style="justify-content:center;">Let's Build Together</div>
+    <h2>Have a project<br>in mind? <span>Let's talk.</span></h2>
+    <p>Tell us about your goals. We'll bring the strategy, team, and technology to make them real.</p>
+    <div class="cta-btns">
+      <a href="mailto:info@astniq.com" class="btn-primary">Start a Project →</a>
+      <a href="tel:+919978971636" class="btn-secondary">📞 +91 99789 71636</a>
+    </div>
+  </div>
+
+  <div class="contact-strip">
+    <div>
+      <h3>Astniq Solution HQ</h3>
+      <p>503, Sun Avenue One, near Shyamal, Ambawadi, Ahmedabad, Gujarat</p>
+    </div>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-label">Email</div>
+        <a href="mailto:info@astniq.com">info@astniq.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Phone</div>
+        <a href="tel:+919978971636">+91 99789 71636</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Website</div>
+        <a href="https://astniq.com" target="_blank">astniq.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Astniq<span style="color:var(--accent)">.</span></a>
+        <p>Next-generation IT solutions for businesses that want to lead. Ahmedabad, India.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#">Artificial Intelligence</a></li>
+          <li><a href="#">Data Science</a></li>
+          <li><a href="#">Web Development</a></li>
+          <li><a href="#">App Development</a></li>
+          <li><a href="#">UI/UX Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Technologies</h5>
+        <ul>
+          <li><a href="#">React / Next.js</a></li>
+          <li><a href="#">Node.js</a></li>
+          <li><a href="#">Python / Django</a></li>
+          <li><a href="#">Flutter</a></li>
+          <li><a href="#">AWS / Azure</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Startups</a></li>
+          <li><a href="#">Technologies</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitter / X</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Astniq Solution. All Rights Reserved. · www.astniq.com</p>
+      <div class="footer-socials">
+        <a href="#">LinkedIn</a>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const techData = {
+    frontend: ['React JS', 'Angular JS', 'Vue JS', 'Next.js', 'Vite JS', 'HTML5', 'CSS3', 'Tailwind CSS', 'TypeScript', 'MEAN Stack', 'MERN Stack'],
+    backend: ['Node.js', 'Laravel', 'Python', 'Django', 'PHP', 'Java', '.NET', 'Ruby on Rails', 'Golang', 'Rust', 'Symfony', 'CakePHP', 'C#', 'C/C++', 'Next.js'],
+    mobile: ['Android', 'iOS', 'Flutter', 'React Native', 'Ionic', 'Xamarin', 'Hybrid Apps', 'On-Demand Apps', 'Wearable Apps'],
+    cloud: ['AWS', 'Azure', 'Google App Engine', 'Terraform', 'CI/CD', 'Docker', 'Kubernetes', 'Azure DevOps', 'Power Apps', 'Power Automate'],
+    data: ['MySQL', 'PostgreSQL', 'MongoDB', 'Firebase', 'SQLite', 'GraphQL', 'Redis', 'Power BI', 'Tableau', 'SAP S/4HANA'],
+    blockchain: ['Ethereum', 'Solana', 'Cardano', 'Polygon', 'Tezos', 'Tron', 'Hyperledger', 'Dapp Dev', 'NFT Marketplace', 'Web3', 'Smart Contracts', 'Crypto Wallet']
+  };
+
+  function showTech(key, btn) {
+    document.querySelectorAll('.tech-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const display = document.getElementById('tech-display');
+    display.innerHTML = techData[key].map(t =>
+      `<div class="tech-pill">${t}</div>`
+    ).join('');
+  }
+
+  showTech('frontend', document.querySelector('.tech-tab'));
+
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
